@@ -614,6 +614,7 @@ export const projects: Project[] = [
     tech: ["Python", "Dynamic programming", "Graph algorithms", "KMP", "Huffman coding", "pytest"],
     context: "Group project · Design and Analysis of Algorithms, FAST-NUCES",
     status: "Completed",
+    github: "https://github.com/hifsakhattak/lifeline-relief-engine",
     koi: "tancho",
   },
   {

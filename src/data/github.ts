@@ -64,6 +64,12 @@ async function fetchStats(): Promise<StatsByRepo> {
   const wanted = new Set(projects.map((p) => repoKey(p.github)).filter((k): k is string => Boolean(k)));
   if (!wanted.size) return {};
   const repos = await getJson<ApiRepo[]>(`/users/${encodeURIComponent(profile.githubUsername)}/repos?per_page=100&sort=pushed`);
+  // Group projects can live under a teammate's account: fetch those repos one by one.
+  const own = new Set(repos.map((r) => r.full_name.toLowerCase()));
+  const others = await Promise.all(
+    [...wanted].filter((k) => !own.has(k)).map((k) => getJson<ApiRepo>(`/repos/${k}`).catch(() => null)),
+  );
+  for (const r of others) if (r) repos.push(r);
   const out: StatsByRepo = {};
   await Promise.all(
     repos
