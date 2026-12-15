@@ -1,0 +1,22 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+!.env.example
+.vercel
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Local notes (kept on disk, not in the repo)
+PROMPTS.md
+download.jpg
+
+# Private reference photos: never published
+photos-original/
+photo-original/
